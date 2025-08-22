@@ -1,0 +1,28 @@
+diff --git a/node_modules/react-native-svg/android/build.gradle b/node_modules/react-native-svg/android/build.gradle
+index 5dfc225..a4353cb 100644
+--- a/node_modules/react-native-svg/android/build.gradle
++++ b/node_modules/react-native-svg/android/build.gradle
+@@ -39,6 +39,15 @@ def safeExtGet(prop, fallback) {
+ 
+ android {
+     compileSdkVersion safeExtGet('compileSdkVersion', 28)
++    buildFeatures {
++        buildConfig true
++        tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
++        kotlinOptions {
++            jvmTarget = "11"
++            freeCompilerArgs += "-Xskip-metadata-version-check"
++        }
++    }
++}
+     def agpVersion = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION
+     if (agpVersion.tokenize('.')[0].toInteger() >= 7) {
+         namespace "com.horcrux.svg"
+diff --git a/node_modules/react-native-svg/android/src/main/AndroidManifest.xml b/node_modules/react-native-svg/android/src/main/AndroidManifest.xml
+index d85bd62..866a32b 100644
+--- a/node_modules/react-native-svg/android/src/main/AndroidManifest.xml
++++ b/node_modules/react-native-svg/android/src/main/AndroidManifest.xml
+@@ -1,2 +1,2 @@
+-<manifest package="com.horcrux.svg">
++<manifest >
+ </manifest>

@@ -1,0 +1,42 @@
+name: 'Android Build'
+
+on:
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        description: 'Release Notes'
+
+jobs:
+  distribute_beta:
+    name: deploy to staging
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Restore gradle.properties
+      env:
+        GRADLE_PROPERTIES: ${{ secrets.GRADLE_PROPERTIES }}
+      shell: bash
+      run: |
+        mkdir -p ~/.gradle/
+        echo "GRADLE_USER_HOME=${HOME}/.gradle" >> $GITHUB_ENV
+        echo "${GRADLE_PROPERTIES}" > ~/.gradle/gradle.properties
+    - name: Ensure file exists
+      run: echo $KEYSTORE_FILE | base64 --decode > android/app/medsense-upload-key.keystore
+      env:
+        KEYSTORE_FILE : ${{secrets.MEDSENSE_UPLOAD_STORE_FILE}}
+    - name: Setup Node.js environment
+      uses: actions/setup-node@v3.5.1
+      with:
+        node-version: 16
+    - run: npm ci
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: '2.7.5'
+        bundler-cache: true
+        working-directory: 'android'
+    - uses: maierj/fastlane-action@v3.0.0  
+      with:
+        lane: 'beta'
+        subdirectory: 'android'
+      env:
+        FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}

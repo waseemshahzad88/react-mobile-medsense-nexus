@@ -1,0 +1,18 @@
+diff --git a/node_modules/react-native-reanimated/android/build.gradle b/node_modules/react-native-reanimated/android/build.gradle
+index e102f43..c5c69c2 100644
+--- a/node_modules/react-native-reanimated/android/build.gradle
++++ b/node_modules/react-native-reanimated/android/build.gradle
+@@ -214,7 +214,13 @@ android {
+     def agpVersion = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION
+     if (agpVersion.tokenize('.')[0].toInteger() >= 7) {
+         namespace "com.swmansion.reanimated"
++        tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
++        kotlinOptions {
++            jvmTarget = "11"
++            freeCompilerArgs += "-Xskip-metadata-version-check"
++        }
+     }
++}
+ 
+     if (rootProject.hasProperty("ndkPath")) {
+         ndkPath rootProject.ext.ndkPath

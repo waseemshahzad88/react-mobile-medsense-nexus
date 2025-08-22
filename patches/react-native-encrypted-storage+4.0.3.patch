@@ -1,0 +1,34 @@
+diff --git a/node_modules/react-native-encrypted-storage/android/build.gradle b/node_modules/react-native-encrypted-storage/android/build.gradle
+index b343dc8..b098309 100644
+--- a/node_modules/react-native-encrypted-storage/android/build.gradle
++++ b/node_modules/react-native-encrypted-storage/android/build.gradle
+@@ -20,7 +20,17 @@ def getExtOrIntegerDefault(name) {
+ }
+ 
+ android {
++    namespace "com.emeraldsanto.encryptedstorage"
+   compileSdkVersion getExtOrIntegerDefault('compileSdkVersion')
++    buildFeatures {
++        buildConfig true
++        tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
++        kotlinOptions {
++            jvmTarget = "11"
++            freeCompilerArgs += "-Xskip-metadata-version-check"
++        }
++    }
++}
+   buildToolsVersion getExtOrDefault('buildToolsVersion')
+ 
+   defaultConfig {
+diff --git a/node_modules/react-native-encrypted-storage/android/src/main/AndroidManifest.xml b/node_modules/react-native-encrypted-storage/android/src/main/AndroidManifest.xml
+index d8955f7..31710c3 100644
+--- a/node_modules/react-native-encrypted-storage/android/src/main/AndroidManifest.xml
++++ b/node_modules/react-native-encrypted-storage/android/src/main/AndroidManifest.xml
+@@ -1,6 +1,6 @@
+ <manifest 
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:tools="http://schemas.android.com/tools"
+-    package="com.emeraldsanto.encryptedstorage"
++    
+ >
+ </manifest>

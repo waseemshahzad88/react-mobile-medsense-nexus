@@ -1,0 +1,39 @@
+diff --git a/node_modules/react-native-vision-camera/android/build.gradle b/node_modules/react-native-vision-camera/android/build.gradle
+index 88ea6a5..038108a 100644
+--- a/node_modules/react-native-vision-camera/android/build.gradle
++++ b/node_modules/react-native-vision-camera/android/build.gradle
+@@ -85,7 +85,13 @@ repositories {
+ android {
+   if (agpVersion >= 7) {
+     namespace "com.mrousavy.camera"
+-  }
++      tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
++        kotlinOptions {
++            jvmTarget = "11"
++            freeCompilerArgs += "-Xskip-metadata-version-check"
++        }
++    }
++}
+ 
+   // Used to override the NDK path/version on internal CI or by allowing
+   // users to customize the NDK path/version from their root project (e.g. for M1 support)
+@@ -110,6 +116,9 @@ android {
+   defaultConfig {
+     minSdkVersion safeExtGet("minSdkVersion", 26)
+     compileSdkVersion safeExtGet("compileSdkVersion", 33)
++    buildFeatures {
++        buildConfig true
++    }
+     targetSdkVersion safeExtGet("targetSdkVersion", 33)
+     versionCode 1
+     versionName "1.0"
+diff --git a/node_modules/react-native-vision-camera/android/src/main/java/com/mrousavy/camera/core/CameraDeviceDetails.kt b/node_modules/react-native-vision-camera/android/src/main/java/com/mrousavy/camera/core/CameraDeviceDetails.kt
+index 028cbf6..9100fc8 100644
+--- a/node_modules/react-native-vision-camera/android/src/main/java/com/mrousavy/camera/core/CameraDeviceDetails.kt
++++ b/node_modules/react-native-vision-camera/android/src/main/java/com/mrousavy/camera/core/CameraDeviceDetails.kt
+@@ -1,4 +1,5 @@
+ package com.mrousavy.camera.core
++import kotlin.math.*
+ 
+ import android.content.res.Resources
+ import android.graphics.ImageFormat

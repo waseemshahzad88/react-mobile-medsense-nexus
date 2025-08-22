@@ -1,0 +1,30 @@
+diff --git a/node_modules/react-native-safe-area-context/android/build.gradle b/node_modules/react-native-safe-area-context/android/build.gradle
+index f324b9a..41d2ecb 100644
+--- a/node_modules/react-native-safe-area-context/android/build.gradle
++++ b/node_modules/react-native-safe-area-context/android/build.gradle
+@@ -44,8 +44,14 @@ android {
+         namespace "com.th3rdwave.safeareacontext"
+         buildFeatures {
+             buildConfig true
++            tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
++        kotlinOptions {
++            jvmTarget = "11"
++            freeCompilerArgs += "-Xskip-metadata-version-check"
+         }
+     }
++}
++    }
+ 
+     compileSdkVersion getExtOrDefault('compileSdkVersion', 30)
+ 
+diff --git a/node_modules/react-native-safe-area-context/android/src/main/AndroidManifest.xml b/node_modules/react-native-safe-area-context/android/src/main/AndroidManifest.xml
+index f5da598..5060ab6 100644
+--- a/node_modules/react-native-safe-area-context/android/src/main/AndroidManifest.xml
++++ b/node_modules/react-native-safe-area-context/android/src/main/AndroidManifest.xml
+@@ -1,5 +1,5 @@
+ 
+ <manifest
+ 	xmlns:android="http://schemas.android.com/apk/res/android"
+-  package="com.th3rdwave.safeareacontext">
++  >
+ </manifest>

@@ -1,0 +1,11 @@
+//
+//  project.xcconfig
+//  Medsense
+//
+//  Created by Drew Pomerleau on 6/17/23.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://help.apple.com/xcode/#/dev745c5c974
+APP_VERSION = 11.4.2
+APP_BUILD = 93

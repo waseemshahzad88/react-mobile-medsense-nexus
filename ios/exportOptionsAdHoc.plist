@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>24VG72R58Z</key>
+    <string>24VG72R58Z</string>
+    <key>method</key>
+    <string>release-testing</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.medsense.health.app</key>
+        <string>XC Medsense Health</string>
+    </dict>
+</dict>
+</plist>

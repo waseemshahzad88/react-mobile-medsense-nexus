@@ -1,0 +1,31 @@
+diff --git a/node_modules/react-native-date-picker/android/build.gradle b/node_modules/react-native-date-picker/android/build.gradle
+index fda6003..6a5f549 100644
+--- a/node_modules/react-native-date-picker/android/build.gradle
++++ b/node_modules/react-native-date-picker/android/build.gradle
+@@ -13,7 +13,17 @@ def safeExtGet(prop, fallback) {
+ }
+ 
+ android {
++    namespace "com.henninghall.date_picker"
+     compileSdkVersion safeExtGet('compileSdkVersion', 29)
++    buildFeatures {
++        buildConfig true
++        tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
++        kotlinOptions {
++            jvmTarget = "11"
++            freeCompilerArgs += "-Xskip-metadata-version-check"
++        }
++    }
++}
+     buildToolsVersion safeExtGet('buildToolsVersion', "25.0.3")
+ 
+     defaultConfig {
+diff --git a/node_modules/react-native-date-picker/android/src/main/AndroidManifest.xml b/node_modules/react-native-date-picker/android/src/main/AndroidManifest.xml
+index 8bd7093..0d916a8 100644
+--- a/node_modules/react-native-date-picker/android/src/main/AndroidManifest.xml
++++ b/node_modules/react-native-date-picker/android/src/main/AndroidManifest.xml
+@@ -1,3 +1,3 @@
+-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.henninghall.date_picker">
++<manifest xmlns:android="http://schemas.android.com/apk/res/android" >
+ 
+ </manifest>

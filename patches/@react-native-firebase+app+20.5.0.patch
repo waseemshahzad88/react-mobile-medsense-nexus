@@ -1,0 +1,36 @@
+diff --git a/node_modules/@react-native-firebase/app/android/build.gradle b/node_modules/@react-native-firebase/app/android/build.gradle
+index 98da166..f319697 100644
+--- a/node_modules/@react-native-firebase/app/android/build.gradle
++++ b/node_modules/@react-native-firebase/app/android/build.gradle
+@@ -59,10 +59,17 @@ if (rootProject.ext && rootProject.ext.firebaseJson) {
+ }
+ 
+ android {
++    namespace "io.invertase.firebase"
+   def agpVersion = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0].toInteger()
+   if (agpVersion >= 7) {
+     namespace 'io.invertase.firebase'
+-  }
++      tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
++        kotlinOptions {
++            jvmTarget = "11"
++            freeCompilerArgs += "-Xskip-metadata-version-check"
++        }
++    }
++}
+ 
+   defaultConfig {
+     multiDexEnabled true
+diff --git a/node_modules/@react-native-firebase/app/android/src/main/AndroidManifest.xml b/node_modules/@react-native-firebase/app/android/src/main/AndroidManifest.xml
+index 3b1fe1e..112c35e 100644
+--- a/node_modules/@react-native-firebase/app/android/src/main/AndroidManifest.xml
++++ b/node_modules/@react-native-firebase/app/android/src/main/AndroidManifest.xml
+@@ -1,7 +1,7 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+   xmlns:tools="http://schemas.android.com/tools"
+-  package="io.invertase.firebase">
++  >
+ 
+   <application>
+     <meta-data android:name="app_data_collection_default_enabled" android:value="${firebaseJsonDataCollectionDefaultEnabled}"/>
